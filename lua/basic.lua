@@ -39,9 +39,8 @@ if vim.g.neovide then
     vim.g.neovide_scroll_animation_length = 0.15
 	vim.g.neovide_cursor_trail_size = 0.7
 
-	vim.g.neovide_title_background_color = string.format(
-    	vim.api.nvim_get_hl(0, {id=vim.api.nvim_get_hl_id_by_name("Normal")}).bg
-	)
+	local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
+	vim.g.neovide_title_background_color = string.format("#%06x", normal.bg or 0)
 	vim.g.neovide_title_text_color = "#94afe0"
 
     local function set_ime(args)

@@ -2,7 +2,7 @@
 
 --检测lazy并自动安装
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     local lazyrepo = "https://github.com/folke/lazy.nvim.git"
     local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
     if vim.v.shell_error ~= 0 then
@@ -16,7 +16,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     end
 end
 vim.opt.rtp:prepend(lazypath)
-vim.g.mapleader = " "
+vim.g.mapleader = ","
 vim.g.maplocalleader = "\\"
 
 local lazyConfig = {
@@ -211,10 +211,6 @@ local lazyConfig = {
     --依赖
     --图标
     { 'nvim-tree/nvim-web-devicons' },
-    --git状态
-    { 'lewis6991/gitsigns.nvim' },
-	{ "nvim-neotest/nvim-nio" },
-    { 'nvim-tree/nvim-web-devicons' },
 
     --美化 `plugins.beauty`
     --主题配色
@@ -234,10 +230,6 @@ local lazyConfig = {
 	  opts = {},
 	},
     
-    -- 弹窗
-    -- { 'rcarriga/nvim-notify' },
-	{ 'folke/noice.nvim' },
-
     --功能 `plugins.func`
     --文件可视化
     { 'nvim-tree/nvim-tree.lua', lazy = false, },
@@ -254,7 +246,10 @@ local lazyConfig = {
 	    "iamcco/markdown-preview.nvim",
 	    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
 	    ft = { "markdown" },
-  		build = "cd app && yarn install",
+		build = function(plugin)
+			vim.opt.rtp:append(plugin.dir)
+			vim.fn["mkdp#util#install_sync"](true)
+		end,
 	},
     --surround
     { 'kylechui/nvim-surround', event = "VeryLazy" },
@@ -262,7 +257,7 @@ local lazyConfig = {
     { 'akinsho/toggleterm.nvim' },
     --查找
     {
-      'nvim-telescope/telescope.nvim', tag = '0.1.8', dependencies = {
+      'nvim-telescope/telescope.nvim', dependencies = {
 	  'nvim-lua/plenary.nvim' },
     },
 	{
@@ -297,9 +292,12 @@ local lazyConfig = {
     -- 补全引擎(由nvim-cmp调用)
     { 'L3MON4D3/LuaSnip', version = 'v2.*', },
     -- LSP 管理
-    { 'williamboman/mason.nvim' },
-    { 'williamboman/mason-lspconfig.nvim' },
-    -- { 'neovim/nvim-lspconfig' },
+    { 'mason-org/mason.nvim' },
+    { 'WhoIsSethDaniel/mason-tool-installer.nvim' },
+    {
+      'mason-org/mason-lspconfig.nvim',
+      dependencies = { 'mason-org/mason.nvim', 'neovim/nvim-lspconfig' },
+    },
 	-- rust补丁
 	--{
 	--  'mrcjkb/rustaceanvim',
@@ -309,9 +307,7 @@ local lazyConfig = {
 	-- 函数补全
 	{ 'ray-x/lsp_signature.nvim', event = "VeryLazy",},
     --语法高亮
-	{ 'nvim-treesitter/nvim-treesitter' },
+	{ 'nvim-treesitter/nvim-treesitter', build = ':TSUpdate' },
 }}
 
 require("lazy").setup(lazyConfig)
-
-

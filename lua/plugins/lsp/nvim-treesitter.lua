@@ -1,28 +1,13 @@
-require('nvim-treesitter.configs').setup {
-    ensure_installed = { 'c', 'cpp', 'lua', 'python', }, -- 安装需要的解析器
-    highlight = {
-        enable = true,              -- 启用语法高亮
-        additional_vim_regex_highlighting = false,
-    },
-    incremental_selection = {
-        enable = true,
-        keymaps = {
-            init_selection = 'gnn',
-            node_incremental = 'grn',
-            scope_incremental = 'grc',
-            node_decremental = 'grm',
-        },
-    },
-    textobjects = {
-        select = {
-            enable = true,
-            lookahead = true,
-            keymaps = {
-                ['af'] = '@function.outer',
-                ['if'] = '@function.inner',
-                ['ac'] = '@class.outer',
-                ['ic'] = '@class.inner',
-            },
-        },
-    },
-}
+local treesitter = require('nvim-treesitter')
+local parsers = { 'bash', 'c', 'cpp', 'go', 'lua', 'markdown', 'python', 'rust', 'vim', 'vimdoc' }
+
+if vim.fn.executable('tree-sitter') == 1 then
+  treesitter.install(parsers)
+end
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = parsers,
+  callback = function()
+    pcall(vim.treesitter.start)
+  end,
+})

@@ -20,8 +20,7 @@ map('n', '<leader>n', ':noh<CR>', opt)
 --cv
 map('x', '<C-c>', '"+y', opf)
 --map('x', '<C-S-c>', '"+y', opf)
-map('x', '<C-v>', '"+p', opf)
-map('i', '<C-v>', '<Esc>"+p', opf)
+map('i', '<C-v>', '<C-r>+', opt)
 --map('i', '<C-S-v>', '<Esc>"+p', opf)
 
 cmd('Pwd', "echo expand('%:p:h')", {})
@@ -86,45 +85,31 @@ pluginKeys.cmp = function(cmp)
 	}
 end
 
---lsp
-local bufopts = { noremap = true, silent = true, buffer = bufnr }
-local lsp = vim.lsp
---转到声明
-set('n', 'gD', lsp.buf.declaration, opt)
---转到定义
-set('n', 'gd', lsp.buf.definition, opt)
---签名显示
-set('n', 'gh', vim.lsp.buf.hover, bufopts)
---转到实现
-set('n', 'gi', vim.lsp.buf.implementation, bufopts)
---
-set('n', '<space>wa', vim.lsp.buf.add_workspace_folder, bufopts)
-set('n', '<space>wr', vim.lsp.buf.remove_workspace_folder, bufopts)
-set('n', '<space>D', vim.lsp.buf.type_definition, bufopts)
---重命名
-set('n', '<leader>rn', vim.lsp.buf.rename, bufopts)
--- 转到引用
-set('n', 'gr', vim.lsp.buf.references, bufopts)
--- 打开诊断窗口
-set('n', '<leader>a', vim.diagnostic.open_float, opt)
--- 内联提示
-set('n', '<space><space>', function()
-	    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-	end, opt)
---格式化
--- 设置格式化选中的范围
-vim.keymap.set('v', '<leader><leader>', function()
-    -- 使用 vim.lsp.buf.format 对选中的代码进行格式化
-    vim.lsp.buf.format({ range = {
-        start = {vim.fn.line("v"), vim.fn.col("v")},
-        ["end"] = {vim.fn.line("."), vim.fn.col(".")} }
-	})
-	end, opts
-)
-vim.keymap.set('n', '<leader>f', function()
-		vim.lsp.buf.format()
-	end,
-opts)
+-- LSP mappings are buffer-local and are installed by the LspAttach event.
+pluginKeys.lsp = function(bufnr)
+    local bufopts = { noremap = true, silent = true, buffer = bufnr }
+    local lsp = vim.lsp
+
+    set('n', 'gD', lsp.buf.declaration, bufopts)
+    set('n', 'gd', lsp.buf.definition, bufopts)
+    set('n', 'gh', lsp.buf.hover, bufopts)
+    set('n', 'gi', lsp.buf.implementation, bufopts)
+    set('n', '<space>wa', lsp.buf.add_workspace_folder, bufopts)
+    set('n', '<space>wr', lsp.buf.remove_workspace_folder, bufopts)
+    set('n', '<space>D', lsp.buf.type_definition, bufopts)
+    set('n', '<leader>rn', lsp.buf.rename, bufopts)
+    set('n', 'gr', lsp.buf.references, bufopts)
+    set('n', '<leader>a', vim.diagnostic.open_float, bufopts)
+    set('n', '<space><space>', function()
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
+    end, bufopts)
+    set('v', '<leader><leader>', function()
+        lsp.buf.format()
+    end, bufopts)
+    set('n', '<leader>f', function()
+        lsp.buf.format()
+    end, bufopts)
+end
 
 --nvim-gdb
 map('n', '<leader>b', '<Cmd>GdbBreakpointToggle<Cr>', opt)
@@ -238,5 +223,3 @@ pluginKeys.gitsigns = function(bufnr)
 end
 
 return pluginKeys
-
-

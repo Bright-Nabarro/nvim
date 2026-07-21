@@ -1,42 +1,23 @@
-local settingServers = {
+local setting_servers = {
     'clangd',
 	'rust',
 	'go',
 	'python',
 }
---mason 管理补全插件
-require('mason').setup({
-    ui = {
-        icons = {
-            package_installed = '✓',
-            package_pending = '➜',
-            package_uninstalled = '✗'
-        }
-    }
+
+vim.lsp.config('*', {
+  capabilities = require('cmp_nvim_lsp').default_capabilities(),
 })
 
-local ensureServers = {
-}
-
-require('mason-lspconfig').setup({
-    ensure_installed = ensureServers,
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(args)
+    require('keymap').lsp(args.buf)
+  end,
 })
-
-local autoServers = {
-}
-
-
--- 包装keymap
-local on_attach = function(client, bufnr)
-    require('keymap').maplsp(client, bufnr)
-end
 
 --使用手动设置，手动设置文件在lsp/lsp_name中
-for _, lsp in ipairs(settingServers) do
+for _, lsp in ipairs(setting_servers) do
     require('plugins.lsp.lang.'..lsp)
-end
-
-for _, lsp in ipairs(autoServers) do
 end
 
 -- 签名边框

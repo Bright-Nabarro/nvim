@@ -1,7 +1,6 @@
-vim.lsp.config.clangd = {
+vim.lsp.config('clangd', {
 	cmd = {
-		"/usr/bin/clangd",
-		'--compile-commands-dir='..vim.uv.cwd()..'/build',
+		'clangd',
 		'--header-insertion=never',	--禁止自动插入头文件
 		'--clang-tidy',
     	'--completion-style=detailed', 	--提供补全信息
@@ -18,9 +17,7 @@ vim.lsp.config.clangd = {
     	"compile_flags.txt",
     	"configure.ac",
     	".git",
-		vim.uv.cwd(),
 	},
-}
+})
 
 vim.lsp.enable("clangd")
-

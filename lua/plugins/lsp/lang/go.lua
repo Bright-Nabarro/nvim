@@ -1,7 +1,7 @@
-vim.lsp.config.gopls = {
+vim.lsp.config('gopls', {
   cmd = { "gopls" },
-  filetypes = { "go", "gotempl", "gowork", "gomod" },
-  root_markers = { ".git", "go.mod", "go.work", vim.uv.cwd() },
+  filetypes = { "go", "gotmpl", "gowork", "gomod" },
+  root_markers = { "go.work", "go.mod", ".git" },
   settings = {
     gopls = {
       completeUnimported = true,
@@ -17,5 +17,7 @@ vim.lsp.config.gopls = {
       },
     },
   },
-}
-vim.lsp.enable("gopls")
+})
+if vim.fn.executable("gopls") == 1 then
+  vim.lsp.enable("gopls")
+end

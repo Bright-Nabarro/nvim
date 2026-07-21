@@ -1,4 +1,4 @@
-my_utils = require('../../my_utils')
+local my_utils = require('my_utils')
 local leetcode_path
 
 if my_utils.is_wsl() then
