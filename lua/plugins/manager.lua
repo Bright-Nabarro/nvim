@@ -231,6 +231,14 @@ local lazyConfig = {
 	},
     
     --功能 `plugins.func`
+    --AI
+    {
+        'olimorris/codecompanion.nvim',
+        dependencies = {
+            'nvim-lua/plenary.nvim',
+            'nvim-treesitter/nvim-treesitter',
+        },
+    },
     --文件可视化
     { 'nvim-tree/nvim-tree.lua', lazy = false, },
     --标签页
@@ -291,6 +299,8 @@ local lazyConfig = {
     },
     -- 补全引擎(由nvim-cmp调用)
     { 'L3MON4D3/LuaSnip', version = 'v2.*', },
+    -- AI 补全源（FIM）
+    { 'tzachar/cmp-ai', dependencies = { 'nvim-lua/plenary.nvim' } },
     -- LSP 管理
     { 'mason-org/mason.nvim' },
     { 'WhoIsSethDaniel/mason-tool-installer.nvim' },
