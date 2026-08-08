@@ -58,20 +58,26 @@ require("codecompanion").setup({
     },
     interactions = {
         chat = {
-            adapter = "leihuo_anthropic",
+            adapter = "opencode",
         },
         inline = {
-            adapter = "leihuo_anthropic",
+            adapter = "opencode",
         },
         cmd = {
-            adapter = "leihuo_anthropic",
+            adapter = "opencode",
         },
         background = {
-            adapter = "leihuo_anthropic",
+            adapter = "opencode",
         },
         cli = {
-            agent = "claude_code",
+            agent = "opencode",
             agents = {
+                opencode = {
+                    cmd = "opencode",
+                    args = {},
+                    description = "OpenCode CLI",
+                    provider = "terminal",
+                },
                 claude_code = {
                     cmd = "claude",
                     args = {},

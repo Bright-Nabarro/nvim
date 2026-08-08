@@ -30,12 +30,18 @@ if os.getenv('SSH_TTY') == nil and vim.fn.executable('clip.exe') == 1 then
     vim.g.clipboard = {
         name = 'WslClipboard',
         copy = {
-            ['+'] = 'clip.exe',
-            ['*'] = 'clip.exe',
+            ['+'] = { 'bash', '-lc', 'iconv -f utf-8 -t utf-16le | clip.exe' },
+            ['*'] = { 'bash', '-lc', 'iconv -f utf-8 -t utf-16le | clip.exe' },
         },
         paste = {
-            ['+'] = 'powershell.exe -NoProfile -Command Get-Clipboard',
-            ['*'] = 'powershell.exe -NoProfile -Command Get-Clipboard',
+            ['+'] = {
+                'bash', '-lc',
+                "powershell.exe -NoProfile -Command \"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard\" | iconv -f utf-8 -t utf-8 | tr -d '\\r'",
+            },
+            ['*'] = {
+                'bash', '-lc',
+                "powershell.exe -NoProfile -Command \"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard\" | iconv -f utf-8 -t utf-8 | tr -d '\\r'",
+            },
         },
         cache_enabled = 0,
     }
